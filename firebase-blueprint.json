@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "PageContent": {
+      "title": "Page Content",
+      "description": "Content for a specific page",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "hero": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "backgroundImage": { "type": "string" }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "A blog post entry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "image": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "category": { "type": "string" },
+        "author": { "type": "string" }
+      },
+      "required": ["title", "slug", "content"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "A consultation service",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "benefits": { "type": "array", "items": { "type": "string" } },
+        "price": { "type": "string" },
+        "icon": { "type": "string" }
+      }
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Global site configuration",
+      "type": "object",
+      "properties": {
+        "theme": { "type": "object" },
+        "socialLinks": { "type": "object" },
+        "contactInfo": { "type": "object" }
+      }
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Message from contact form",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/pages/{pageId}": {
+      "schema": "PageContent",
+      "description": "Content for website pages"
+    },
+    "/posts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Blog posts"
+    },
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Consultation services"
+    },
+    "/settings/global": {
+      "schema": "SiteSettings",
+      "description": "Global website settings"
+    },
+    "/messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Contact form submissions"
+    }
+  }
+}
